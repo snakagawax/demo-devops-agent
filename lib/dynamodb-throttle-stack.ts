@@ -140,7 +140,7 @@ export class DynamoDBThrottleStack extends cdk.Stack {
     // ===========================================
     // Alarm Actions: Invoke Webhook Notifier Lambda
     // ===========================================
-    writeThrottleAlarm.addAlarmAction(new actions.LambdaAction(this.webhookNotifierFunction));
+    // 通知が多いので、スロットリングのアラームは通知しない
     lambdaErrorAlarm.addAlarmAction(new actions.LambdaAction(this.webhookNotifierFunction));
 
     // ===========================================
