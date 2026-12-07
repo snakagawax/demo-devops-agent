@@ -68,8 +68,8 @@ export class DynamoDBThrottleStack extends cdk.Stack {
       },
     });
 
-    // Grant DynamoDB write permissions
-    this.table.grantWriteData(this.writerFunction);
+    // 最小権限にするため、読み取りだけに絞る
+    this.table.grantReadData(this.writerFunction);
 
     // ===========================================
     // Lambda: Webhook Notifier Function (NodejsFunction with esbuild)
